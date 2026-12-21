@@ -45,12 +45,16 @@
    on conflict (name) do update set key_hash = excluded.key_hash
    returning (select key from k) as sync_key;
    ```
-3. **Apps Script 만들기**
+3. **Apps Script 에 새 파일로 넣기**
    - 'GLIF Network 서버' 시트에서 확장 프로그램 → Apps Script 를 엽니다.
-   - `Code.gs` 내용을 붙여 넣고 저장합니다.
+   - **이 프로젝트의 기존 `Code.gs` 는 명함 앱(GLIF Network) 서버 코드입니다. 지우거나 덮어쓰지 마세요.**
+   - 왼쪽 파일 옆 **+ → 스크립트**로 새 파일 `sheet-sync` 를 만들고, 기본으로 들어 있는 내용을 지운 뒤 이 폴더의 `Code.gs` 내용을 붙여 넣고 저장합니다.
+   - 같은 프로젝트의 파일들은 이름을 함께 씁니다. 2026-12-21 기준 명함 앱 코드와 겹치는 이름은 없습니다. 이 폴더의 `Code.gs` 에 이름을 새로 만들 때는 명함 앱 코드와 겹치지 않는지 확인합니다.
+   - 나중에 코드를 바꿀 때도 `sheet-sync.gs` 만 바꿉니다.
 4. **스크립트 속성 넣기** (프로젝트 설정 → 스크립트 속성)
+   - 기존 속성(`AUTH_SECRET`, `ROSTER_SUPABASE_URL` 등)은 명함 앱용입니다. 그대로 두고 아래 세 개만 추가합니다.
    - `SUPABASE_URL`
-   - `SUPABASE_PUBLISHABLE_KEY`
+   - `SUPABASE_PUBLISHABLE_KEY`: `sb_publishable_` 로 시작하는 값. 틀리면 실행할 때 401 "Invalid API key" 가 납니다.
    - `SYNC_KEY`: 2단계에서 복사한 값
 5. **실행하기**
    - 편집기에서 `pullFromSite`를 한 번 실행합니다. 권한을 허용하고, 실행 기록에 "사이트 → 시트"가 나오는지, 연명부 탭이 바뀌었는지 봅니다.
